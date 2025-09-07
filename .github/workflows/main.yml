@@ -1,0 +1,14 @@
+FROM ubuntu:20.04
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends shellinabox && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+# Create a user instead of root (optional)
+RUN useradd -m -s /bin/bash docker && echo "docker:docker" | chpasswd
+
+EXPOSE 4200
+
+# Run shellinabox with plain HTTP (insecure, good for LAN or behind reverse proxy)
+CMD ["/usr/bin/shellinaboxd", "-t", "-s", "/:LOGIN"]
